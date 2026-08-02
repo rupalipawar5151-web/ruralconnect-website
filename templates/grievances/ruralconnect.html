@@ -1,0 +1,200 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RuralConnect — Village Grievance Submission &amp; Resolution Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'grievances/css/style.css' %}">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">RC</div>
+    <div class="brand-text">
+      <div class="name">RuralConnect</div>
+      <div class="tag">Village Grievance Tracker</div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-panel="home" class="active">Home</button>
+    <button data-panel="submit">Submit Grievance</button>
+    <button data-panel="track">Track Status</button>
+    <button data-panel="dashboard">Officer Dashboard</button>
+  </nav>
+</div>
+
+<div class="app">
+<main>
+
+  <!-- ================= HOME ================= -->
+  <section class="panel active" id="panel-home">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Gram Panchayat Digital Services</div>
+        <h1>Every complaint gets<br>a number, a department,<br>and a date.</h1>
+        <p class="lede">RuralConnect lets any villager file a grievance in under a minute, routes it to the right government department automatically, and lets officers track it through to resolution.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" data-goto="submit">File a Grievance</button>
+          <button class="btn btn-ghost" data-goto="track">Track My Complaint</button>
+        </div>
+      </div>
+      <div class="ticket-wrap">
+        <div class="ticket">
+          <div class="stamp">Sample<br>Ticket</div>
+          <div class="row"><span>Ticket ID</span><span class="mono id">RC-2026-1042</span></div>
+          <div class="perf"></div>
+          <div class="row"><span>Category</span><span>Water Supply</span></div>
+          <div class="row"><span>Department</span><span>Public Health Engg.</span></div>
+          <div class="row"><span>Priority</span><span class="pill pill-high">High</span></div>
+          <div class="row"><span>Filed on</span><span class="mono">02 Jul 2026</span></div>
+          <div class="barcode" aria-hidden="true">
+            <span style="height:60%"></span><span style="height:100%"></span><span style="height:40%"></span>
+            <span style="height:80%"></span><span style="height:55%"></span><span style="height:90%"></span>
+            <span style="height:30%"></span><span style="height:70%"></span><span style="height:50%"></span>
+            <span style="height:95%"></span><span style="height:45%"></span><span style="height:65%"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-row" id="statsRow">
+      <div class="stat"><div class="num" id="statTotal">0</div><div class="label">Grievances Filed</div></div>
+      <div class="stat"><div class="num" id="statPending">0</div><div class="label">Pending</div></div>
+      <div class="stat"><div class="num" id="statResolved">0</div><div class="label">Resolved</div></div>
+      <div class="stat"><div class="num" id="statDepts">8</div><div class="label">Departments Linked</div></div>
+    </div>
+
+    <hr class="rule">
+
+    <div class="eyebrow">How It Works</div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>File</h3><p>Villager fills a short form with village, mobile number and complaint category.</p></div>
+      <div class="step"><div class="n">02</div><h3>Route</h3><p>Category is matched to the responsible department automatically.</p></div>
+      <div class="step"><div class="n">03</div><h3>Prioritise</h3><p>Urgent categories like water and health are flagged High priority first.</p></div>
+      <div class="step"><div class="n">04</div><h3>Resolve</h3><p>Officer marks it resolved; the villager can track the date it happened.</p></div>
+    </div>
+
+    <hr class="rule">
+
+    <div class="eyebrow">Category → Department Map</div>
+    <table class="map-table" id="mapTable">
+      <thead><tr><th>Category</th><th>Routed To</th><th>Default Priority</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- ================= SUBMIT ================= -->
+  <section class="panel" id="panel-submit">
+    <div class="eyebrow">New Complaint</div>
+    <h2 style="margin-top:4px;">Submit a Grievance</h2>
+    <p style="color:var(--ink-soft); max-width:60ch;">Fields marked with a village name and mobile number are validated before a ticket is issued.</p>
+
+    <div class="grid-2" style="align-items:start; margin-top:28px;">
+      <form class="card" id="grievanceForm" novalidate>
+        <div class="grid-2">
+          <div class="field" id="f-name">
+            <label for="in-name">Full Name</label>
+            <input type="text" id="in-name" placeholder="e.g. Radha Devi" required>
+            <div class="err">Please enter your name.</div>
+          </div>
+          <div class="field" id="f-village">
+            <label for="in-village">Village Name</label>
+            <input type="text" id="in-village" placeholder="e.g. Sonpur Kalan">
+            <div class="err">Use letters and spaces only (2–50 characters).</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field" id="f-mobile">
+            <label for="in-mobile">Mobile Number</label>
+            <input type="text" id="in-mobile" class="mono" placeholder="10-digit number starting 6–9" maxlength="10">
+            <div class="err">Enter a valid 10-digit Indian mobile number.</div>
+            <div class="hint">Used only to send status updates.</div>
+          </div>
+          <div class="field" id="f-category">
+            <label for="in-category">Grievance Category</label>
+            <select id="in-category">
+              <option value="">Select a category…</option>
+            </select>
+            <div class="err">Please select a category.</div>
+          </div>
+        </div>
+        <div class="field" id="f-desc">
+          <label for="in-desc">Describe the Issue</label>
+          <textarea id="in-desc" placeholder="Explain what's wrong, since when, and where exactly in the village."></textarea>
+          <div class="err">Please describe the issue (min 10 characters).</div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Submit Grievance</button>
+      </form>
+
+      <div>
+        <div class="eyebrow">Your Ticket</div>
+        <div id="resultArea" class="result-ticket">
+          <p class="empty-note" style="text-align:left; padding:0;">Once submitted, your grievance ticket — with ID, assigned department and priority — will appear here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRACK ================= -->
+  <section class="panel" id="panel-track">
+    <div class="eyebrow" style="text-align:center;">Check Progress</div>
+    <h2 style="text-align:center; margin-top:4px;">Track Your Complaint</h2>
+    <p style="text-align:center; color:var(--ink-soft);">Search using your Ticket ID (e.g. RC-2026-1042) or your registered mobile number.</p>
+
+    <div class="track-box">
+      <input type="text" id="trackInput" class="mono" placeholder="RC-2026-1042 or 98XXXXXXXX">
+      <button class="btn btn-primary" id="trackBtn">Search</button>
+    </div>
+
+    <div id="trackResult"></div>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section class="panel" id="panel-dashboard">
+    <div class="dash-head">
+      <div>
+        <div class="eyebrow">Officer View</div>
+        <h2 style="margin:4px 0 0;">Grievance Dashboard</h2>
+      </div>
+      <div class="filters">
+        <select id="filterStatus">
+          <option value="All">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+        <select id="filterCategory">
+          <option value="All">All Categories</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="agg-row" id="aggRow"></div>
+
+    <div class="card" style="padding:0; overflow-x:auto;">
+      <table class="g-table">
+        <thead>
+          <tr>
+            <th>Ticket</th><th>Village</th><th>Category</th><th>Department</th>
+            <th>Priority</th><th>Filed</th><th>Status</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="dashBody"></tbody>
+      </table>
+    </div>
+    <p class="empty-note" id="dashEmpty" style="display:none;">No grievances match this filter yet.</p>
+  </section>
+
+</main>
+</div>
+
+<footer>RuralConnect — a Gram Panchayat digital services demo · Data shown here lives only in this browser tab and resets on reload.</footer>
+<div id="toast-container"></div>
+
+<script src="{% static 'grievances/js/script.js' %}"></script>
+</body>
+</html>

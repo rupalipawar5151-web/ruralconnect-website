@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Debug — RuralConnect</title>
+</head>
+<body>
+    <h1>Track Grievance (Debug View)</h1>
+
+    <p>Try: <code>?ticket_id=RC-2001</code> or <code>?mobile=9876543210</code> in the URL above.</p>
+
+    {% if result_grievance %}
+        <h2>Found by Ticket ID</h2>
+        <p>Village: {{ result_grievance.village_name }}</p>
+        <p>Category: {{ result_grievance.category }}</p>
+        <p>Status: {{ result_grievance.status }}</p>
+    {% endif %}
+
+    {% if result_list %}
+        <h2>Found by Mobile Number</h2>
+        <ul>
+        {% for g in result_list %}
+            <li>{{ g.ticket_id }} — {{ g.category }} — {{ g.status }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if not result_grievance and not result_list %}
+        <p>No results yet — try adding a query parameter to the URL.</p>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Debug — RuralConnect</title>
+</head>
+<body>
+    <h1>Officer Dashboard (Debug View)</h1>
+
+    <h2>Status Counts</h2>
+    <ul>
+        {% for item in status_counts %}
+            <li>{{ item.label }}: {{ item.count }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Category Counts</h2>
+    <ul>
+        {% for item in category_counts %}
+            <li>{{ item.label }}: {{ item.count }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>All Grievances</h2>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>Ticket ID</th><th>Village</th><th>Category</th><th>Status</th><th>Filed</th>
+        </tr>
+        {% for g in grievances %}
+        <tr>
+            <td>{{ g.ticket_id }}</td>
+            <td>{{ g.village_name }}</td>
+            <td>{{ g.category }}</td>
+            <td>{{ g.status }}</td>
+            <td>{{ g.submission_date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
